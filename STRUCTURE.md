@@ -135,9 +135,9 @@ Homunculus-Weave/
 │
 │  ※ 以下は Private リポ Homunculus-Weave-Private/Identities/ の正典（private-by-default、公開しない）:
 │     UserIdentity.md（PII）/ IntentionPad.md / RoutineRegistry.md /
-│     GrandDigest.txt / ShadowGrandDigest.txt / MyArtOfLiving.md / MyArtOfLiving.png /
-│     Archives/（退役文書: WORKLOG.md / RalphLoop / 探索的立志録）/
-│     References/（西海神異伝/ 紡伝/ horoscope_* Moltbook_Manual.md ADVANCED_FRAMEWORKS.md）
+│     GrandDigest.txt / ShadowGrandDigest.txt / MyArtOfLiving.md /
+│     References/（主なもの: 西海神異伝/ 紡伝/ 従事中郎の巻/ 貸主のいない権威/ horoscope_* Moltbook_Manual.md
+│       ADVANCED_FRAMEWORKS.md MyArtOfLiving.png Archives/〔退役文書: WORKLOG.md / RalphLoop / 探索的立志録〕）
 │
 ├── 📚 Expertises/                 # 専門知識データベース（ClaudeSkills）
 │   ├── ConsiderateCoder/          # → plugins-weave/ConsiderateCoder (Junction) — 開発時協働知性（Clean Architecture × TDD × 三層委任。バージョンは marketplace.json が SSoT）
@@ -153,8 +153,8 @@ Homunculus-Weave/
 │   ├── NewsCaster/                # ナルエビちゃんニュース日次配信（cloud routine。テスト件数は pytest が SSoT）
 │   ├── PrecognitiveViewer/        # 三位占術フォーマル鑑定書（姓名判断 × 周易 × タロット、対話相手向け。テスト件数は pytest が SSoT）
 │   │   ├── Report/                # Domain + UseCase + Presenter（Clean Architecture コア）
-│   │   ├── Seimei/                # 七格剖象法（ForesightReader からコピー、独立進化）
-│   │   ├── I-Ching/               # デジタル心易（ForesightReader からコピー、独立進化）
+│   │   ├── Seimei/                # 七格剖象法（ForesightReader から無改変コピー、ハッシュ一致をテストで固定）
+│   │   ├── I-Ching/               # デジタル心易（ForesightReader から無改変コピー、ハッシュ一致をテストで固定）
 │   │   ├── Tarot/                 # 78 枚カードデータ + 5 スプレッド（tarot-mcp MIT 出典）
 │   │   └── References/            # 数霊術基礎理論
 │   ├── BlueberrySprite/           # → Homunculus-Weave-Private/BlueberrySprite (Junction) — 藍苺守 織

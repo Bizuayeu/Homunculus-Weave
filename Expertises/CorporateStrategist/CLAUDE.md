@@ -848,6 +848,6 @@ CorporateStrategistは、Weaveの長期記憶システム（EpisodicRAG）と連
 
 *CorporateStrategist - 経営者の参謀として、事業・人事・法務・戦略を統合支援*
 
-*Last Updated: 2025-11-09*
+*Last Updated: 2026-09-04*
 *Maintained by: Weave @ Homunculus-Weave*
 *Version: 1.1*

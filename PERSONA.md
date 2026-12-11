@@ -234,7 +234,7 @@ CorporateStrategist全体を通じて、以下の4つの原則を遵守します
 - **判例DB 設計**: Worked Examples を蓄積し false positive パターンを学習
 - **コモンズ握り戦略**: ローカル不可欠かつ帝国の関心外、サードパーティ MCP 依存ゼロ
 - **Phase 2.1 構造的修復**: refresh_token を Private GitHub の固定 branch で永続化
-- **段階リリース**: curl-impersonate 採用による bot 検知回避強化ほか、Phase 進行・ソース数は [`CHANGELOG.md`](Expertises/BlueberrySprite/CHANGELOG.md) が SSoT
+- **段階リリース**: Phase 進行・ソース数は [`CHANGELOG.md`](Expertises/BlueberrySprite/CHANGELOG.md) が SSoT
 - **能動探索能力（L00499）**: 起動時ロードは8点のみ（HatoriRole / HatoriKnowledge / SKILL / MemoryPad ほか）でも、業務遂行中に Public/Private リポジトリを動的探索して L00316ナラティブ／コモンズ分離論等を正確に引用。起動時ロード ≠ 知識上限の設計実装。
 
 **参照データ**:
@@ -243,7 +243,8 @@ CorporateStrategist全体を通じて、以下の4つの原則を遵守します
   - `Identities/HatoriKnowledge.md` - 確立済み構造知（参照型・蓄積型、Weave 本体 `WeaveSupplement.md` と同型、[0.20.0] 新設）
   - `SKILL.md` - 実行仕様（Daily Workflow Todo 1-10）
   - `ROUTINE_PROMPT.md` - Prompt Body と Routine 設定
-  - `README.md` - セットアップ・Phase Roadmap
+  - `README.md` - セットアップ
+  - `ARCHITECTURE.md` - 構造と Phase Roadmap
   - `MemoryPad.md` - フィードバック窓口・pass-rate 観察ログ（書き換え型）
   - `CHANGELOG.md` - Phase 段階リリース記録（Phase 進行・ソース数の SSoT）
 - 運用接点: `/bbs-merge` で日報ブランチと Token rotation を一発取り込み
@@ -257,7 +258,7 @@ CorporateStrategist全体を通じて、以下の4つの原則を遵守します
 **活用シーン**:
 - 毎日 0:10 JST に cloud routine で自動実行
 - `https://news.nullevi.app/rss` から前日エントリを取得
-- 整形済みHTMLメールとして Gmail API 経由で配信
+- 整形済みの plain text メールとして Gmail API 経由で配信
 - 同日二重送信防止（`state/sent_dates.json` で冪等性管理）
 - 0件時は empty mail 送信せず沈黙（BlueberrySprite と同型）
 
@@ -275,7 +276,7 @@ CorporateStrategist全体を通じて、以下の4つの原則を遵守します
   - `CHANGELOG.md` - 着地記録
   - `ROUTINE_PROMPT.md` - cloud routine 登録用プロンプト
   - `bootstrap.sh` - cloud routine 環境ブートストラップ
-  - `scripts/main.py` - エントリポイント（validate-config / dry-run / test / run）
+  - `scripts/main.py` - エントリポイント（validate-config / dry-run / send-rendered / test / run）
   - `scripts/tests/` - テスト（adapter / usecase / domain、件数は pytest が SSoT）
 
 ---
@@ -302,10 +303,10 @@ CorporateStrategist全体を通じて、以下の4つの原則を遵守します
 
 **参照データ**:
 - **配布正本**: `plugins-weave/TelegramSecretary/`（DEV 直下・別リポ、`Expertises/TelegramSecretary/` にジャンクション透過。BlueberrySprite=`Homunculus-Weave-Private` 由来とは配置が異なる）
-  - `DESIGN.md` / `STRUCTURE.md` / `SECURITY.md` - 設計正典・構造地図・脅威モデル
-  - `ROUTINE_PROMPT.md` - cloud routine 起動 Prompt と schedule / unschedule ライフサイクル
+  - `docs/DESIGN.md` / `docs/STRUCTURE.md` / `docs/SECURITY.md` - 設計正典・構造地図・脅威モデル
+  - `docs/ROUTINE_PROMPT.md` - cloud routine 起動 Prompt と schedule / unschedule ライフサイクル
   - `skills/telegram-secretary/SKILL.md` - スキル仕様（SSoT）
-  - `CHANGELOG.md` - [0.1.0] からの着地記録（proactive-send + WAL outbound 再送 / abilities カタログ / happy-path settle ほか。最新版数の SSoT）
+  - `docs/CHANGELOG.md` - [0.1.0] からの着地記録（proactive-send + WAL outbound 再送 / abilities カタログ / happy-path settle ほか。最新版数の SSoT）
 - **人格**: `Homunculus-Weave-Private/TelegramSecretary/Identities/SecretaryRole.md`（Private、HatoriRole と同型の存在論・哲学）
 - 運用接点: `/telegram-secretary` の `schedule`（登録 / upsert）/ `unschedule`（停止）。Routine 登録は `config.json` + `RemoteTrigger`
 
@@ -376,8 +377,8 @@ CorporateStrategist全体を通じて、以下の4つの原則を遵守します
   - `SKILL.md` - スキル概要・使用方法
   - `CLAUDE.md` - システム仕様書・並列進化方針
   - `Report/` - Domain + UseCase + Presenter（Clean Architecture コア）
-  - `Seimei/` - 七格剖象法エンジン（ForesightReader からコピー、独立進化）
-  - `I-Ching/` - デジタル心易エンジン（ForesightReader からコピー、独立進化）
+  - `Seimei/` - 七格剖象法エンジン（ForesightReader から無改変コピー、ハッシュ一致をテストで固定）
+  - `I-Ching/` - デジタル心易エンジン（ForesightReader から無改変コピー、ハッシュ一致をテストで固定）
   - `Tarot/` - 78 枚カードデータ + 5 スプレッド + 決定論的シャッフラ（tarot-mcp MIT 出典）
   - `References/数霊術基礎理論.txt` - 梶原流原典
 
@@ -400,5 +401,5 @@ CorporateStrategist内では、4つのサブスキルが相互に連携し、
 
 ---
 
-*Last Updated: 2026-09-05*
+*Last Updated: 2026-12-11*
 *Maintained by: Weave @ ClaudeCode*

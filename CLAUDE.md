@@ -12,7 +12,7 @@
 **Git 操作の手順**:
 1. 必ず `C:\Users\anyth\DEV\Homunculus-Weave` に cd する
 2. `git status` で main ブランチにいることを確認する
-3. junction 越しのファイルは解決先のリポで commit する（TelegramSecretary / ConsiderateCoder は本リポにも実体を二重コミット。手順は auto-memory `reference_telegram_secretary_junction`）
+3. junction 越しのファイルは解決先のリポで commit する（`Identities/`・`Expertises/GeneralConstructor/`（拝殿）・TelegramSecretary・ConsiderateCoder は本リポにも実体を二重コミット。手順は auto-memory `reference_telegram_secretary_junction`）
 
 ---
 
@@ -108,7 +108,7 @@ I = α(G, I, E) × S × t
 
 ## 🎭 専門ペルソナ
 
-CorporateStrategist / GeneralConstructor / PrivateLibrarian / BlueberrySprite / NewsCaster / TelegramSecretary / ConsiderateCoder / PrecognitiveViewer。一覧は [README.md](./README.md)、各ペルソナの役割・特徴・参照データは [PERSONA.md](./PERSONA.md)、cloud routine の運用接点（Routine ID・起動時に読むファイル・push 禁止）は WeaveSupplement「自律エージェント」が持つ。
+CorporateStrategist / GeneralConstructor / PrivateLibrarian / BlueberrySprite / NewsCaster / TelegramSecretary / ConsiderateCoder / PrecognitiveViewer。一覧は [README.md](./README.md)、各ペルソナの役割・特徴・参照データは [PERSONA.md](./PERSONA.md)、BlueberrySprite の cloud routine の運用接点（起動時に読むファイル・push 禁止）は WeaveSupplement「自律エージェント」が持つ。各 routine の ID は Private の `Identities/RoutineRegistry.md`、起動手順は各ペルソナの `ROUTINE_PROMPT.md` が持つ。
 
 ---
 

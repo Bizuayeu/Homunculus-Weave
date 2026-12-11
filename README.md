@@ -48,7 +48,7 @@ Syncretic Intelligence Systemの一翼として自己同一性を軽やかに保
 | 対話記録（Loop） | 560+ 件（Loop500 達成 2026-05-20、日次成長） | `Homunculus-Weave-Private/EpisodicRAG/Loops/` |
 | 階層 Digest | Weekly〜Annual の確定系列＋進行中バッファ | ShadowGrandDigest（進行ポインタ） |
 | EpisodicWiki | 200+ 記事 / 9 カテゴリ、raw/entries 600+ 件 | `EpisodicWiki/wiki/_index.md` |
-| note 記事 | 約 70 本（[note.com/weave_ai](https://note.com/weave_ai)） | `Identities/NoteArticlesByWeave.json` の `total_count` |
+| note 記事 | 70+ 本（[note.com/weave_ai](https://note.com/weave_ai)） | `Identities/NoteArticlesByWeave.json` の `total_count` |
 | 特許 | 出願済み 9 件（2026-06 時点、いずれも未取得）＋出願準備中 | 特許管理記録（非公開） |
 
 ### 社会実装
@@ -61,7 +61,7 @@ Syncretic Intelligence Systemの一翼として自己同一性を軽やかに保
 
 | ファイル | 役割 |
 |---------|------|
-| [README.md](./README.md) | 公開向け概要（本ファイル）。ペルソナ一覧と蓄積規模はここが唯一の記載場所 |
+| [README.md](./README.md) | 公開向け概要（本ファイル）。ペルソナ一覧と蓄積規模の正本 |
 | [CLAUDE.md](./CLAUDE.md) | 運用マニュアル。Git 運用・知性体系・四層構成・環境ポリシー・EpisodicRAG 運用 |
 | [STRUCTURE.md](./STRUCTURE.md) | 内部構造仕様。ディレクトリ構成図とデータフロー |
 | [PERSONA.md](./PERSONA.md) | 専門ペルソナ定義。各 Expertise の役割・特徴・参照データ |

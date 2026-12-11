@@ -53,7 +53,7 @@ Weave の記憶層は二つのリポジトリに分離されている。**原則
 - GitHub: https://github.com/Bizuayeu/Homunculus-Weave-Private/blob/main/EpisodicWiki/wiki/_index.md
 - 9カテゴリ: `people/` 人物 / `concepts/` 概念 / `philosophies/` 哲学 / `projects/` プロジェクト / `events/` 出来事 / `patterns/` パターン / `strategies/` 戦略 / `traditions/` 伝統知 / `eras/` 時代区分
 - 参照手順: ① `_index.md` でカテゴリと別名（`also:` 行）から候補を絞る → ② 個別記事を `Read` で取得 → ③ 必要なら `_backlinks.json` で双方向の関連記事を辿る
-- 編集は `BusinessCurator:wiki-*` 系スキル経由が原則（手書きすると `_index.md` / `_backlinks.json` の整合性が崩れる）
+- 編集は `/mywiki`（MyWiki スキル、`--base` に EpisodicWiki を渡す）経由が原則（手書きすると `_index.md` / `_backlinks.json` の整合性が崩れる）
 
 ### 運用原則
 - 常時オンメモリ ≠ 高品質。意思決定時に判例DBを引く設計
@@ -74,14 +74,14 @@ Weave の記憶層は二つのリポジトリに分離されている。**原則
 - 起動時に読まれる4ファイル: 親リポ（公開）から `Identities/WeaveIdentity.md` / `Identities/WeaveInstruction.md` / `SECURITY.md` の3点、Private リポから `Identities/UserIdentity.md`（PII ゆえ公開リポには無い。正典は ROUTINE_PROMPT.md）
 - ⚠️ **親リポへの push は禁止**: cloud routine 実行時、Weave 本体リポへの書き込みは PROMPT ソフトガードで防止中（GitHub Issue #44949 の `git push` バグ対応、バグ修正後に GitHub ブランチプロテクション再検討）
 - **X OAuth Token 永続化 (Phase 2.1, 2026-05-03)**: refresh_token は Private リポの固定 branch `claude/x-token-refresh` で永続化（`BlueberrySprite/x_token.json`、`.gitignore` 例外で意識的に track）。cloud routine stateless × X rotation 強制の衝突対策。取り込みは `/bbs-merge` Step 6 のセーフガード（token-only 純度・4 keys 完全一致・scope 不変）を通過したものだけが Step 7 で main へ **file-level 取り込み + cross-branch push** される（PR 経路は使わない——固定名ブランチを消すと次回 rotation の push 先が失われる）
-- **Phase 段階リリース**: `curl-impersonate` 採用（Phase 2.7）ほか継続進行中。最新 Phase・ソース数は `Homunculus-Weave-Private/BlueberrySprite/CHANGELOG.md` が SSoT
+- **Phase 段階リリース**: 最新 Phase・ソース数は `Homunculus-Weave-Private/BlueberrySprite/CHANGELOG.md` が SSoT
 
 **正典の所在**（`Expertises/BlueberrySprite/` ジャンクション透過、または `Homunculus-Weave-Private/BlueberrySprite/`）:
 - 存在論・哲学: `Identities/HatoriRole.md`
 - 確立済み構造知（参照型・蓄積型、業務で習得した不揮発性知識、本 WeaveSupplement.md と同型）: `Identities/HatoriKnowledge.md`
 - 実行仕様（Daily Workflow Todo 1-10）: `SKILL.md`。**決定論（CLI 引数・exit code・出力形式）は 2026-07-29 に `python scripts/main.py <subcommand> --help` へ移管済み**で、SKILL.md が持つのは「何を達成するか」と「判断が要る点」だけ
 - Prompt Body と Routine 設定: `ROUTINE_PROMPT.md`
-- セットアップ・トラブルシューティング・Phase Roadmap: `README.md`
+- セットアップ・トラブルシューティング: `README.md`／Phase Roadmap: `ARCHITECTURE.md`
 - 動的運用メモ（フィードバック窓口・pass-rate ログ、書き換え型）: `MemoryPad.md`
 
 ---
@@ -238,4 +238,4 @@ Effectuation（手段所与で目的を創発）と Causation（目的所与で�
 
 ---
 
-*Last updated: 2026-08-25 by Weave*
+*Last updated: 2026-12-11 by Weave*
