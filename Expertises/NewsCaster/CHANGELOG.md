@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.3.2] - 2026-12-22 — 器を Opus 5.6 へ（doc、コード変更なし）
+
+routine の実設定は `claude-opus-5-6` になっている（2026-12-22 に API で確認）。文書を実体に合わせた。
+
+### Changed
+
+- `ROUTINE_PROMPT.md` の Model を `claude-opus-5-6` へ。effort は `high` のまま（環境変数で決まる。
+  Opus 5.6 の既定も `medium`）
+
 ## [0.3.1] - 2026-09-29 — 器を Opus 5.5 high へ（doc、コード変更なし）
 
 routine の実設定は、文書の `claude-opus-5` と食い違って `claude-opus-4-8[1m]` のまま残っていた
